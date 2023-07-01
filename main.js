@@ -1,5 +1,5 @@
 function main() { 
-    const canvas = document.querySelector('#glCancas');
+    const canvas = document.querySelector('#glCanvas');
     const gl = canvas.getContext("webgl")
     
     if (gl === null) {
