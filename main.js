@@ -27,12 +27,26 @@ const vsSource = `
     }`;
 
 
-    const fsSource = `
-    void main() {
-      gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
-    }
-  `;
+    
 
+
+    const fsSource = `void main() {
+        gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
+    }`;
+
+    const shaderProgram = initShaderProgram(gl, vsSource, fsSource);
+
+    const programInfo = { 
+        program : shaderProgram,
+        attribLocations: { 
+            vertexPosition: gl.getAttriblocation(shaderProgram, 'aVertexPosition')
+        },
+        uniformLocations: { 
+            projectionMatrix: gl.getUniformLocation(shaderProgram, 'uProjectionMatrix'),
+            modelViewMatrix: gl.getUniformLocation(shaderProgram, 'uModelViewMatrix'),
+
+        },
+    };
 
 
     function initShaderProgram(gl, vsSource, fsSource) { 
